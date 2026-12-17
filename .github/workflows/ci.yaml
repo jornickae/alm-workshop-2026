@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - "**"
+  release:
+    types: [published]
 
 env:
   CONTAINER_REPOSITORY: quay.io/jornickae
@@ -28,6 +30,9 @@ jobs:
         id: meta
         with:
           images: ${{ env.CONTAINER_REPOSITORY }}/${{ env.CONTAINER_IMAGE }}
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
