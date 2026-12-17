@@ -13,7 +13,7 @@ COPY workshop-service/. .
 RUN go build -v -o bin/workshop
 
 ###########
-### RUN ###
+### RUN  ###
 ###########
 FROM golang:1.27 AS run
 
